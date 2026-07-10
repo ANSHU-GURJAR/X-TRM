@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-TRM // Live Cyber Streetwear Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sticky Cyber Header -->
+    <header>
+        <div class="logo">X-TRM<span>//</span></div>
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="SEARCH DROPS..." oninput="searchAndFilterEngine()">
+            </div>
+            <div class="cart-badge" onclick="toggleSlidingBag()">
+                BAG [<span id="cart-count">0</span>]
+            </div>
+            <div class="three-dot-trigger" onclick="toggleAdminPanel()">⋮</div>
+        </div>
+    </header>
+
+    <!-- SLIDING NEON SHOPPING BAG DRAWERS PANEL -->
+    <div id="side-shopping-bag" class="side-shopping-bag-panel">
+        <div class="bag-panel-header">
+            <h3>LOGGED ARCHIVE DROPS</h3>
+            <span class="close-bag-btn" onclick="toggleSlidingBag()">✕ CLOSE</span>
+        </div>
+        <div id="cart-items-display" class="bag-panel-body">
+            <p class="empty-msg">No drops loaded inside the bag archive yet.</p>
+        </div>
+        <div class="bag-panel-footer">
+            <div class="total-row">
+                <span>ESTIMATED PAYABLE:</span>
+                <span id="cart-total-amount" class="neon-pink-glow">₹0</span>
+            </div>
+            <button class="neon-checkout-btn" onclick="checkoutAlert()">EXECUTE ORDER SEQUENCE</button>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Upload Panel -->
+    <div id="neon-dropdown-hub" class="neon-dropdown-hub">
+        <div class="hub-close" onclick="toggleAdminPanel()">✕ CLOSE PANEL</div>
+        <div class="hub-section">
+            <h4>INJECT NEW ITEM</h4>
+            <div class="upload-form">
+                <input type="text" id="upload-title" placeholder="Item Label">
+                <input type="number" id="upload-price" placeholder="Price in INR">
+                <select id="upload-category">
+                    <option value="hoodies">HOODIES</option>
+                    <option value="tees">TEES</option>
+                    <option value="sneakers">KICKS</option>
+                </select>
+                <input type="text" id="upload-img" placeholder="Image URL (Optional)">
+                <button class="submit-neon-btn" onclick="executeLiveUpload()">PUSH TO LIVE GRID</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (Height set to 60%) -->
+    <section class="hero-slider">
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1600')"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1600')"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600')"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1600')"></div>
+    <div class="hero-content">
+        <h1>NEON FUTURE</h1>
+        <p>Engineered for the concrete jungle.</p>
+        <button class="cta-btn" onclick="scrollToCatalog()">EXPLORE DROPS</button>
+    </div>
+</section>
+
+    <!-- Visible Filter Buttons Outside -->
+    <section class="navigation-filter-bar" id="filter-anchor">
+        <div class="filter-flex-row">
+            <button class="filter-btn active" onclick="setCategory('all')">ALL</button>
+            <button class="filter-btn" onclick="setCategory('hoodies')">HOODIES</button>
+            <button class="filter-btn" onclick="setCategory('tees')">TEES</button>
+            <button class="filter-btn" onclick="setCategory('sneakers')">KICKS</button>
+        </div>
+    </section>
+
+    <!-- DISPLAY AREA (More Products Added) -->
+    <section class="catalog-display">
+        <main class="products-grid" id="main-catalog-grid">
+            
+            <!-- Card 1 -->
+            <div class="product-card hoodies">
+                <div class="img-frame">
+                    <span class="card-status-tag cyber-pink">HOT</span>
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600" alt="Cyber Neon Hoodie">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Cyber Neon Overdrive Hoodie</h3>
+                    <p class="price">₹3,999</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">S</button>
+                        <button class="selected" onclick="selectSize(this)">M</button>
+                        <button onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Cyber Neon Overdrive Hoodie', 3999)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Cyber Neon Overdrive Hoodie', 3999)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="product-card sneakers">
+                <div class="img-frame">
+                    <span class="card-status-tag cyber-green">LIMITED</span>
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600" alt="Volt Sneakers">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Volt-X Radioactive Kicks</h3>
+                    <p class="price">₹7,499</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">7</button>
+                        <button class="selected" onclick="selectSize(this)">8</button>
+                        <button onclick="selectSize(this)">9</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Volt-X Radioactive Kicks', 7499)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Volt-X Radioactive Kicks', 7499)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="product-card tees">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600" alt="Graphic Acid Tee">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Acid Glitch Graphic Box Tee</h3>
+                    <p class="price">₹1,799</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">S</button>
+                        <button onclick="selectSize(this)">M</button>
+                        <button class="selected" onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Acid Glitch Graphic Box Tee', 1799)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Acid Glitch Graphic Box Tee', 1799)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="product-card hoodies">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600" alt="Stealth Hoodie">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Stealth Matte Utility Hoodie</h3>
+                    <p class="price">₹4,200</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">M</button>
+                        <button class="selected" onclick="selectSize(this)">L</button>
+                        <button onclick="selectSize(this)">XL</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Stealth Matte Utility Hoodie', 4200)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Stealth Matte Utility Hoodie', 4200)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="product-card tees">
+                <div class="img-frame">
+                    <span class="card-status-tag cyber-pink">NEW</span>
+                    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600" alt="Cyber Punk Tee">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Cyber Matrix Oversized Tee</h3>
+                    <p class="price">text₹2,199</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">M</button>
+                        <button class="selected" onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Cyber Matrix Oversized Tee', 2199)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Cyber Matrix Oversized Tee', 2199)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="product-card sneakers">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600" alt="Retro Street Sneakers">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Phantom Retro Urban Kicks</h3>
+                    <p class="price">₹8,999</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">8</button>
+                        <button class="selected" onclick="selectSize(this)">9</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Phantom Retro Urban Kicks', 8999)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Phantom Retro Urban Kicks', 8999)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 (NEW ITEM) -->
+            <div class="product-card hoodies">
+                <div class="img-frame">
+                    <span class="card-status-tag cyber-green">DROP 05</span>
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600" alt="Cyber Neon Green Hoodie">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Acid Green Toxic Hoodie</h3>
+                    <p class="price">₹4,499</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">S</button>
+                        <button class="selected" onclick="selectSize(this)">M</button>
+                        <button onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Acid Green Toxic Hoodie', 4499)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Acid Green Toxic Hoodie', 4499)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 (NEW ITEM) -->
+            <div class="product-card tees">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600" alt="Heavy Weight White Tee">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Concrete Heavyweight White Tee</h3>
+                    <p class="price">₹1,599</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">M</button>
+                        <button class="selected" onclick="selectSize(this)">L</button>
+                        <button onclick="selectSize(this)">XL</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Concrete Heavyweight White Tee', 1599)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Concrete Heavyweight White Tee', 1599)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9 (NEW ITEM) -->
+            <div class="product-card sneakers">
+                <div class="img-frame">
+                    <span class="card-status-tag cyber-pink">RARE</span>
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600" alt="Futuristic Pink Shoes">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Cyber Edge Neon Kicks</h3>
+                    <p class="price">₹9,299</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">7</button>
+                        <button class="selected" onclick="selectSize(this)">8</button>
+                        <button onclick="selectSize(this)">9</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Cyber Edge Neon Kicks', 9299)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Cyber Edge Neon Kicks', 9299)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 10 (NEW ITEM) -->
+            <div class="product-card tees">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600" alt="Streetwear Graphic Sweatshirt">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Cyber Tokyo Graphic Sweatshirt</h3>
+                    <p class="price">₹2,899</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">S</button>
+                        <button class="selected" onclick="selectSize(this)">M</button>
+                        <button onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Cyber Tokyo Graphic Sweatshirt', 2899)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Cyber Tokyo Graphic Sweatshirt', 2899)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- Card 3 -->
+            <div class="product-card tees">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600" alt="Graphic Acid Tee">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Acid Glitch Graphic Box Tee</h3>
+                    <p class="price">₹1,799</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">S</button>
+                        <button onclick="selectSize(this)">M</button>
+                        <button class="selected" onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Acid Glitch Graphic Box Tee', 1799)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Acid Glitch Graphic Box Tee', 1799)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+
+                        <!-- Card 1 -->
+            <div class="product-card hoodies">
+                <div class="img-frame">
+                    <span class="card-status-tag cyber-pink">HOT</span>
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600" alt="Cyber Neon Hoodie">
+                </div>
+                <div class="product-meta">
+                    <h3 class="prod-title">Cyber Neon Overdrive Hoodie</h3>
+                    <p class="price">₹3,999</p>
+                    <div class="size-selector">
+                        <button onclick="selectSize(this)">S</button>
+                        <button class="selected" onclick="selectSize(this)">M</button>
+                        <button onclick="selectSize(this)">L</button>
+                    </div>
+                    <div class="card-action-row">
+                        <button class="neon-buy-btn" onclick="instantBuy('Cyber Neon Overdrive Hoodie', 3999)">BUY NOW</button>
+                        <button class="neon-bag-btn" onclick="addBagData('Cyber Neon Overdrive Hoodie', 3999)">+ BAG</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quick-view-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">✕</span>
+        <div id="modal-body"></div>
+    </div>
+</div>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+
+        </main>
+    </section>
+
+
+    
+            
+
+    <footer>
+        <p>SYSTEM STATUS: ONLINE // X-TRM GEAR LAB &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
