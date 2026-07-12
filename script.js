@@ -225,3 +225,201 @@ interactiveElements.forEach(el => {
     cursorOutline.classList.remove('cursor-outline-active');
   });
 });
+
+function searchAndFilterEngine() {
+    // 1. User ka search input aur current category lein
+    let searchQuery = document.getElementById('search-input').value.toLowerCase();
+    let productCards = document.querySelectorAll('.product-card');
+
+    productCards.forEach(card => {
+        // Product ka title extract karein
+        let title = card.querySelector('.prod-title').innerText.toLowerCase();
+        
+        // Category check karein (agar 'all' hai toh true, warna class match check karein)
+        let matchesCategory = (activeCategoryState === 'all' || card.classList.contains(activeCategoryState));
+        
+        // Search match check karein
+        let matchesSearch = title.includes(searchQuery);
+
+        // Agar dono conditions true hain toh dikhayein, warna hide karein
+        if (matchesCategory && matchesSearch) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function searchAndFilterEngine() {
+    let searchQuery = document.getElementById('search-input').value.toLowerCase();
+    let productCards = document.querySelectorAll('.product-card');
+    let noResultsMsg = document.getElementById('no-results-msg');
+    let visibleCount = 0;
+
+    productCards.forEach(card => {
+        let title = card.querySelector('.prod-title').innerText.toLowerCase();
+        let matchesCategory = (activeCategoryState === 'all' || card.classList.contains(activeCategoryState));
+        let matchesSearch = title.includes(searchQuery);
+
+        if (matchesCategory && matchesSearch) {
+            card.style.display = 'flex';
+            visibleCount++; // Count badhao agar match mila
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    // Agar visibleCount 0 hai, toh error message dikhao
+    if (visibleCount === 0) {
+        noResultsMsg.style.display = 'block';
+    } else {
+        noResultsMsg.style.display = 'none';
+    }
+}
+
+
+
+
+
+
+
+// Mobile device detect karne ke liye
+function isMobile() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+}
+
+// Agar mobile hai, toh cursor hata do
+if (isMobile()) {
+    document.querySelector('.cursor-dot').style.display = 'none';
+    document.querySelector('.cursor-outline').style.display = 'none';
+    document.body.style.cursor = 'auto';
+}
+
+// Modal kholne ka function
+function openModal(productName) {
+    document.getElementById('modal-product-name').innerText = "Item: " + productName;
+    document.getElementById('quick-buy-modal').style.display = 'flex';
+}
+
+// Modal band karne ka function
+function closeModal() {
+    document.getElementById('quick-buy-modal').style.display = 'none';
+}
+
+// "BUY NOW" button ko update karein (HTML mein):
+// <button onclick="openModal('Neon Hoodie')">BUY NOW</button>
+
+function startCountdown(durationInSeconds) {
+    let timer = durationInSeconds;
+    const display = document.getElementById('countdown-timer');
+
+    setInterval(() => {
+        let hours = Math.floor(timer / 3600);
+        let minutes = Math.floor((timer % 3600) / 60);
+        let seconds = timer % 60;
+
+        // Number format ko 00:00:00 jaisa banane ke liye
+        display.innerText = 
+            `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+        if (--timer < 0) {
+            display.innerText = "DROP LIVE NOW!";
+            timer = 0;
+        }
+    }, 1000);
+}
+
+// 2 ghante 45 minute aur 12 second ka countdown shuru karein
+startCountdown(9912);
+
+
+function handleAddToCart(productCard, productName, productPrice) {
+    // 1. Item add karein (existing logic)
+    shoppingBagData.push({ name: productName, price: productPrice });
+    updateBagDisplayLayout(); // Badge update hoga
+
+    // 2. Particle Effect Trigger karein
+    createParticleAnimation(productCard);
+}
+
+function createParticleAnimation(startElement) {
+    const particle = document.createElement('div');
+    particle.classList.add('bag-particle');
+    
+    // Start position (product card ka center)
+    const startRect = startElement.getBoundingClientRect();
+    particle.style.left = startRect.left + (startRect.width / 2) + 'px';
+    particle.style.top = startRect.top + (startRect.height / 2) + 'px';
+    
+    // Target position (BAG icon ka center)
+    const bagIcon = document.querySelector('#bag-btn'); // Apne bag button ki ID use karein
+    const bagRect = bagIcon.getBoundingClientRect();
+    
+    // Animation ke liye CSS variables set karein
+    particle.style.setProperty('--target-x', (bagRect.left - startRect.left) + 'px');
+    particle.style.setProperty('--target-y', (bagRect.top - startRect.top) + 'px');
+    
+    // Particle ko body mein add karein
+    document.body.appendChild(particle);
+    
+    // Animation khatam hone par particle remove karein
+    particle.addEventListener('animationend', () => {
+        particle.remove();
+    });
+}
+
+
+
+
+
+
+document.addEventListener('mousemove', (e) => {
+    const buttons = document.querySelectorAll('.magnetic-btn');
+    
+    buttons.forEach(btn => {
+        const rect = btn.getBoundingClientRect();
+        const btnCenterX = rect.left + rect.width / 2;
+        const btnCenterY = rect.top + rect.height / 2;
+        
+        // Cursor aur button ke beech ka distance
+        const distanceX = e.clientX - btnCenterX;
+        const distanceY = e.clientY - btnCenterY;
+        const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+        
+        // Agar cursor 100px ke range mein hai
+        if (distance < 100) {
+            const moveX = distanceX * 0.2; // Kitna force se move ho
+            const moveY = distanceY * 0.2;
+            btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        } else {
+            btn.style.transform = `translate(0, 0)`;
+        }
+    });
+});
+
+
+
+
+
+
+function removeFromBag(index) {
+    // 1. Array se item delete karein
+    shoppingBagData.splice(index, 1);
+    
+    // 2. UI refresh karein (Bag ka content wapas render karein)
+    updateBagDisplayLayout(); 
+    
+    // 3. (Optional) LocalStorage update karein agar aap save kar rahe hain
+    localStorage.setItem('bagItems', JSON.stringify(shoppingBagData));
+}
+
+// updateBagDisplayLayout() function ke andar loop mein ye add karein:
+items.forEach((item, index) => {
+    const itemHTML = `
+        <div class="bag-item">
+            <span>${item.name}</span>
+            <button onclick="removeFromBag(${index})">X</button>
+        </div>
+    `;
+    // ... ise bag-container mein append karein
+});

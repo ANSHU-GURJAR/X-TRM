@@ -181,3 +181,202 @@ body { cursor: none; } /* Puri body ka default cursor hataya */
   transform: scale(1.5);
   border-color: #00FF66;
 }
+
+
+#loader-screen {
+    position: fixed; inset: 0; background: #000; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    color: #00FF66; font-family: 'Orbitron'; animation: fadeOut 0.5s 2s forwards;
+}
+@keyframes fadeOut { to { opacity: 0; pointer-events: none; } }
+
+.product-card .img-frame {
+    overflow: hidden; /* Zoom ko frame ke bahar jane se rokege */
+}
+
+.product-card img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.1); /* 10% zoom effect */
+}
+
+/* Scrollbar Track */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #050505; }
+/* Scrollbar Handle */
+::-webkit-scrollbar-thumb { 
+    background: #FF007A; 
+    border-radius: 5px; 
+    border: 2px solid #000; 
+}
+/* Scrollbar Handle Hover */
+::-webkit-scrollbar-thumb:hover { background: #00FF66; }
+
+/* Loading Screen Styling */
+#loader-screen {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: #000; 
+    z-index: 9999;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    color: #00FF66; 
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 20px;
+    letter-spacing: 2px;
+    animation: fadeOut 0.5s ease 2s forwards; /* 2 seconds baad gayab ho jayega */
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Mobile ke liye optimizations */
+@media (max-width: 768px) {
+    header { padding: 10px 20px; }
+    
+    .logo { font-size: 20px; }
+    
+    .search-box input { width: 120px; }
+    
+    .hero-content h1 { font-size: 32px; }
+    
+    /* Shopping bag drawer width choti screen ke liye */
+    .side-shopping-bag-panel { width: 100%; right: -100%; }
+    
+    /* Product grid columns 1 kar dena */
+    .products-grid { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    }
+    
+    .product-card { height: auto; padding: 10px; }
+}
+
+
+
+
+
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px); /* Glass effect */
+    display: none; justify-content: center; align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    background: #111; padding: 30px;
+    border: 1px solid #00FF66;
+    color: #fff; text-align: center;
+    width: 300px;
+}
+
+.confirm-btn {
+    background: #00FF66; color: #000;
+    padding: 10px 20px; border: none; cursor: pointer;
+    font-weight: bold; margin-top: 15px;
+}
+
+/* Animation define karein */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Modal overlay par animation lagayein */
+.modal-overlay {
+    /* ... pichli properties ... */
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+.countdown-container {
+    color: #00FF66;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#countdown-timer {
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00FF66; /* Neon glow effect */
+}
+
+#countdown-timer {
+    font-family: 'Courier New', Courier, monospace; /* Digits ek hi width ke rahenge */
+}
+
+/* Apne Hero Section ya main container ke liye class choose karein */
+.hero-section {
+    /* Pura URL aur settings */
+    background-image: url('apki-cyber-background.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    /* Yahan hai Parallax ka magic! */
+    background-attachment: fixed; 
+    background-repeat: no-repeat;
+}
+
+/* Yeh chhota sa particle hoga jo udega */
+.bag-particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #00FF66; /* Neon Green */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    /* Animation: particle seedha bag icon par jayega */
+    animation: particleTravel 0.8s ease-in-out forwards;
+}
+
+/* Animation keyframes */
+@keyframes particleTravel {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.2) translate(var(--target-x), var(--target-y)); opacity: 0; }
+}
+
+
+.magnetic-btn {
+    padding: 15px 30px;
+    background: #000;
+    border: 1px solid #00FF66;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); /* Smoother animation */
+    display: inline-block;
+}
+
+.magnetic-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00FF66;
+    background: #00FF66;
+    color: #000;
+}
+
+
+
+
+
+
+
+
+
+

@@ -8,6 +8,11 @@
 </head>
 <body>
 
+    
+
+    <div id="loader-screen">
+    <div class="loader-text">X-TRM // BOOTING SYSTEM...</div>
+</div>
     <!-- Sticky Cyber Header -->
     <header>
         <div class="logo">X-TRM<span>//</span></div>
@@ -82,9 +87,25 @@
         </div>
     </section>
 
+
+    
+<div class="countdown-container">
+    <div class="timer-label">NEXT DROP IN:</div>
+    <div id="countdown-timer">01:11:5</div>
+</div>
     <!-- DISPLAY AREA (More Products Added) -->
     <section class="catalog-display">
         <main class="products-grid" id="main-catalog-grid">
+
+            
+
+
+            <div id="no-results-msg" style="display: none; color: #fff; text-align: center; grid-column: 1 / -1; padding: 50px;">
+    <h3>// SYSTEM ERROR: NO DROPS FOUND</h3>
+    <p>Try searching for a different keyword or category.</p>
+</div>
+
+
             
             <!-- Card 1 -->
             <div class="product-card hoodies">
@@ -356,5 +377,13 @@
     </footer>
 
     <script src="script.js"></script>
+    <div id="quick-buy-modal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal()">✕</button>
+        <h2>// CONFIRM DROP</h2>
+        <p id="modal-product-name"></p>
+        <button class="confirm-btn" onclick="addToBagFromModal()">ADD TO SECURE BAG</button>
+    </div>
+</div>
 </body>
 </html>
